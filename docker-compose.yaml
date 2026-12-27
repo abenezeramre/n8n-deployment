@@ -1,6 +1,7 @@
 services:
   trefik:
     image: traefik:v3.6.7
+    container_name: n8n-traefik
     restart: always
     command:
       - "--api.insecure=true"
@@ -22,6 +23,7 @@ services:
 
   n8n:
     image: n8nio/n8n:2.6.0
+    container_name: n8n
     restart: always
     expose:
       - "5678"
@@ -67,6 +69,7 @@ services:
 
   postgres:
     image: postgres:18.1
+    container_name: n8n-postgres
     restart: always
     environment:
       - POSTGRES_USER=${POSTGRES_USER}
